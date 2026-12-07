@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Samudra Gargo Bhattacharya | Electrical & Computer Engineering</title>
-<meta name="description" content="Electrical and computer engineering portfolio: 48 V inverter motor controller, STM32 and RTOS firmware, voice-controlled drone, RISC-V core, Siemens PLC programming. Purdue University Northwest, May 2027.">
+<meta name="description" content="Electrical and computer engineering portfolio: 48 V inverter motor controller with FreeRTOS firmware, bare-metal STM32 firmware, voice-controlled drone, RISC-V cores, software-defined radio, Siemens PLC programming. Purdue University Northwest, May 2027.">
 <meta property="og:title" content="Samudra Gargo Bhattacharya">
 <meta property="og:description" content="Power electronics, embedded firmware, and hardware test. Purdue University Northwest, May 2027.">
 <meta property="og:image" content="https://raw.githubusercontent.com/Samudra-Gargo/Motor_Controller/main/Shell_team.png">
@@ -61,6 +61,7 @@ main .wrap{display:grid;gap:0}
 .repo{font:600 15px var(--body)}
 figure{margin:0;display:grid;gap:6px}
 figcaption{font-size:14px;color:var(--muted)}
+button.wide{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .photo{border-radius:8px;width:100%;max-width:100%;height:auto;border:1px solid var(--line)}
 .band{border-top:2px solid var(--accent);padding-block:28px 4px;display:grid;gap:6px}
 .band-title{font-size:clamp(24px,3.4vw,32px);margin:0;text-wrap:balance}
@@ -103,13 +104,13 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
 
 <header class="intro">
   <div class="wrap">
-    <div class="label">Electrical &amp; Computer Engineering · Purdue University Northwest · May 2027</div>
+    <div class="label">Dual B.S. Electrical &amp; Computer Engineering · Purdue University Northwest · May 2027</div>
     <h1>Samudra Gargo Bhattacharya</h1>
     <div class="role">Power electronics, embedded firmware, and hardware test</div>
-    <p class="lede">I build hardware and then prove it works on the bench: a 48 V inverter motor controller for a Shell Eco-Marathon car, bare-metal and RTOS firmware on STM32, a voice-controlled drone, and a RISC-V core in SystemVerilog.</p>
+    <p class="lede">I build hardware and then prove it works on the bench: a 48 V inverter motor controller and its FreeRTOS firmware for a Shell Eco-Marathon car, bare-metal firmware on STM32, a voice-controlled drone, RISC-V cores in SystemVerilog, and software-defined radio links.</p>
     <div class="specs">
-      <div class="spec"><b>+35.4%</b><span>vehicle efficiency, 2024 → 2025</span></div>
-      <div class="spec"><b>15</b><span>bare-metal Cortex-M4 projects</span></div>
+      <div class="spec"><b>+35.1%</b><span>vehicle efficiency, 2025 → 2026</span></div>
+      <div class="spec"><b>Dec 2026</b><span>FE exam (Electrical &amp; Computer) scheduled</span></div>
       <div class="spec"><b>3.98</b><span>GPA, Dean's List, Honors</span></div>
     </div>
     <div class="links">
@@ -125,22 +126,32 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
   <article class="entry" id="motor-controller">
     <aside>
       <div class="when">Aug 2024 – present</div>
-      <div class="label">Electrical lead · ASME</div>
-      <div class="tags"><span class="tag">Altium</span><span class="tag">STM32</span><span class="tag">Gate drivers</span><span class="tag">RTOS</span></div>
+      <div class="label">Electrical lead · Senior design</div>
+      <div class="tags"><span class="tag">Altium</span><span class="tag">Teensy 4.0</span><span class="tag">FreeRTOS</span><span class="tag">Gate drivers</span><span class="tag">Current sensing</span></div>
     </aside>
     <div class="content">
-      <h2>48 V three-phase motor controller, Shell Eco-Marathon</h2>
-      <p>Our team builds an ultra-efficient car for Shell Eco-Marathon. I lead the electrical system, including the motor controller that turns the 48 V battery into three-phase drive for the brushless hub motor.</p>
-      <div class="result"><b>73.4 → 99.4 mi/kWh</b><span>Vehicle efficiency between the 2024 and 2025 competitions, after reworking MOSFET selection, gate drive and the power PCB.</span></div>
+      <h2>Pantheta Leo: 48 V three-phase motor controller, Shell Eco-Marathon</h2>
+      <p>Our car, Pantheta Leo, races in the Shell Eco-Marathon Prototype battery-electric class: a 48 V, 10 Ah battery driving a 1,000 W brushless hub motor. I'm the electrical lead, and the controller is my senior design project this year with Logan Ramos. I co-designed the board with Jonathan Santiago and co-wrote the FreeRTOS firmware and tools with a teammate.</p>
+      <div class="result"><b>73.6 → 99.4 mi/kWh</b><span>Vehicle efficiency from the spring 2025 to the spring 2026 competition, after reworking MOSFET selection, gate drive and the power PCB.</span></div>
       <ul>
-        <li>Designed the inverter: STM32 PWM, a discrete MOSFET power stage and gate-driver circuitry, plus the embedded firmware that runs it.</li>
-        <li>Laid out the high-current power PCBs in Altium, with attention to MOSFET routing, DC-link capacitance, grounding and gate-driver placement to reduce switching transients.</li>
+        <li>Power stage: six 200 V MOSFETs (IPP095N20NM6), three L6387ED half-bridge gate drivers with bootstrap supplies, a TVS clamp and bulk DC-link capacitance, laid out in Altium with attention to high-current routing and grounding.</li>
         <li>Found shoot-through on the oscilloscope and tuned PWM timing and dead time until switching was clean.</li>
-        <li>Drew brushed and brushless controller schematics and full electrical schematics for two vehicles: battery, contactor, controller, hub motor and throttle.</li>
-        <li>Now: running control tasks on an RTOS and adding Hall-effect current sensing for real-time current monitoring.</li>
+        <li>Moved the firmware onto FreeRTOS on a Teensy 4.0 (600 MHz Cortex-M7). Each Hall-sensor edge fires an interrupt that commutates at once, while motor, current, status and LED tasks run by priority, so slow USB printing can never cost a commutation step.</li>
+        <li>Added safety logic: Hall table learned once and saved in flash, four-sample majority vote on the Hall lines, no start with the throttle held, and a stall trip after 500 ms with no Hall change.</li>
+        <li>Three-phase current sensing on the bench: one INA240 per phase into the Teensy ADC, sized at 1 mΩ and gain 50 for a ±33 A range. Captures run at 80 kHz and stream to a live MATLAB plot, which is how I caught a missing amplifier-gain term in the current formula.</li>
+        <li>Python command-line tool to build (CMake), flash, monitor and capture current data, plus standalone bench tests for the Hall sensors and the gate signals.</li>
+        <li><b>In progress:</b> sine, SVPWM and DPWM drive, tested on a 40 kHz scope bench (the drive shorts at high throttle, and I'm working on dead time); current limiting and closed-loop current control; CAN telemetry; the next PCB revision.</li>
       </ul>
+      <figure>
+        <button type="button" class="wide" data-src="https://raw.githubusercontent.com/PNW-Eco-Marathon/motor-controller-fw/main/docs/system_overview.png" data-alt="Block diagram: throttle and Hall sensors into the Teensy, gate drivers, MOSFETs, motor, memory and USB"><img class="photo" src="https://raw.githubusercontent.com/PNW-Eco-Marathon/motor-controller-fw/main/docs/system_overview.png" alt="Block diagram: throttle and Hall sensors into the Teensy, gate drivers, MOSFETs, motor, memory and USB" loading="lazy"></button>
+        <figcaption>How the controller works, from throttle and Hall sensors to the MOSFETs. Tap to enlarge.</figcaption>
+      </figure>
       <p class="story">The first drive on our own controller ended fast: road vibration shook a gate-driver wire loose from the breadboard prototype, switching failed and the fuse blew. That moved the design onto a proper PCB with solid connectors and real heatsinking, which is what races now.</p>
       <div class="gallery">
+        <figure><button type="button" data-src="https://raw.githubusercontent.com/PNW-Eco-Marathon/motor-controller-fw/main/docs/images/pcb_top.jpg" data-alt="Pantheta Leo controller board, top side"><img src="https://raw.githubusercontent.com/PNW-Eco-Marathon/motor-controller-fw/main/docs/images/pcb_top.jpg" alt="Pantheta Leo controller board, top side" loading="lazy"></button><figcaption>The controller board: six MOSFETs, three gate-driver modules, Teensy 4.0.</figcaption></figure>
+        <figure><button type="button" data-src="https://raw.githubusercontent.com/PNW-Eco-Marathon/motor-controller-fw/main/docs/images/pcb_layout.png" data-alt="Altium PCB layout, top and bottom copper"><img src="https://raw.githubusercontent.com/PNW-Eco-Marathon/motor-controller-fw/main/docs/images/pcb_layout.png" alt="Altium PCB layout, top and bottom copper" loading="lazy"></button><figcaption>Altium layout, top and bottom copper.</figcaption></figure>
+        <figure><button type="button" data-src="https://raw.githubusercontent.com/PNW-Eco-Marathon/motor-controller-fw/main/docs/images/bench_setup.jpg" data-alt="Bench setup with hand-wired INA240 current sensing"><img src="https://raw.githubusercontent.com/PNW-Eco-Marathon/motor-controller-fw/main/docs/images/bench_setup.jpg" alt="Bench setup with hand-wired INA240 current sensing" loading="lazy"></button><figcaption>Bench setup for three-phase current sensing.</figcaption></figure>
+        <figure><button type="button" data-src="https://raw.githubusercontent.com/PNW-Eco-Marathon/motor-controller-fw/main/docs/images/installed_in_car.jpg" data-alt="The controller installed and wired in Pantheta Leo"><img src="https://raw.githubusercontent.com/PNW-Eco-Marathon/motor-controller-fw/main/docs/images/installed_in_car.jpg" alt="The controller installed and wired in Pantheta Leo" loading="lazy"></button><figcaption>Installed and wired in the car.</figcaption></figure>
         <figure><button type="button" data-src="photos/gate-driver-test.jpg" data-alt="Gate-driver test setup on a breadboard with probe clips on the MOSFET stage"><img src="photos/gate-driver-test.jpg" alt="Gate-driver test setup on a breadboard with probe clips on the MOSFET stage" loading="lazy"></button><figcaption>Gate-driver bring-up: validating gate signals and safe MOSFET switching.</figcaption></figure>
         <figure><button type="button" data-src="photos/gate-driver-scope.jpg" data-alt="Oscilloscope and bench supply during gate-driver testing"><img src="photos/gate-driver-scope.jpg" alt="Oscilloscope and bench supply during gate-driver testing" loading="lazy"></button><figcaption>Scope checks on gate drive before the power stage saw full voltage.</figcaption></figure>
         <figure><button type="button" data-src="photos/controller-prototype.jpg" data-alt="Early motor-controller prototype board with gate drivers and wiring"><img src="photos/controller-prototype.jpg" alt="Early motor-controller prototype board with gate drivers and wiring" loading="lazy"></button><figcaption>First working prototype that spun the BLDC motor.</figcaption></figure>
@@ -162,7 +173,8 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
         </div>
         <figcaption>Schematic sheets, left to right: brushless controller, brushed controller, vehicle A system, vehicle B system. Tap to enlarge.</figcaption>
       </figure>
-      <a class="repo" href="https://github.com/Samudra-Gargo/Motor_Controller" target="_blank" rel="noopener">Schematics on GitHub →</a>
+      <a class="repo" href="https://github.com/PNW-Eco-Marathon/motor-controller-fw" target="_blank" rel="noopener">Firmware, schematic and build guide on GitHub →</a>
+      <a class="repo" href="https://github.com/Samudra-Gargo/Motor_Controller" target="_blank" rel="noopener">Earlier schematics on GitHub →</a>
     </div>
   </article>
 
@@ -247,16 +259,37 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
     <aside>
       <div class="when">Aug 2026 – present</div>
       <div class="label">Project</div>
-      <div class="tags"><span class="tag">SystemVerilog</span><span class="tag">RTL</span></div>
+      <div class="tags"><span class="tag">SystemVerilog</span><span class="tag">RTL</span><span class="tag">Quartus Prime</span></div>
     </aside>
     <div class="content">
-      <h2>RISC-V 32-bit single-cycle processor</h2>
+      <h2>RISC-V 32-bit processors: single-cycle and multicycle</h2>
       <div class="flow" aria-label="Datapath">
         <span class="n">PC</span><span class="a">→</span><span class="n">Instruction memory</span><span class="a">→</span><span class="n">Decoder + control</span><span class="a">→</span><span class="n">Register file</span><span class="a">→</span><span class="n">ALU</span><span class="a">→</span><span class="n">Data memory / write-back</span>
       </div>
       <ul>
         <li>Supports R-type and I-type arithmetic, load/store, branch, LUI and jump instructions.</li>
         <li>Verified with RTL simulation, waveform analysis and instruction-level tests.</li>
+        <li>Then rebuilt it as a multicycle processor with an FSM control unit stepping through fetch, decode, execute, memory and write-back, compiled in Intel Quartus Prime.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry" id="sdr">
+    <aside>
+      <div class="when">Aug – Dec 2026</div>
+      <div class="label">Communication theory · Project</div>
+      <div class="tags"><span class="tag">GNU Radio</span><span class="tag">HackRF One</span><span class="tag">USRP B210</span></div>
+    </aside>
+    <div class="content">
+      <h2>Software-defined radio: AM, SSB and FM links</h2>
+      <p>Built the modulators and demodulators for four analog schemes in GNU Radio, checked each in simulation, then sent them over the air between two radios.</p>
+      <div class="flow" aria-label="Signal path">
+        <span class="n">Test tone / voice</span><span class="a">→</span><span class="n">GNU Radio modulator</span><span class="a">→</span><span class="n">HackRF One (TX)</span><span class="a">→</span><span class="n">USRP B210 (RX)</span><span class="a">→</span><span class="n">GNU Radio demodulator</span>
+      </div>
+      <ul>
+        <li>Flowgraphs for DSB-TC AM, DSB-SC, single-sideband and narrowband FM.</li>
+        <li>Simulated each with a test tone, and DSB-TC, DSB-SC and SSB with recorded voice.</li>
+        <li>Over-the-air links with a HackRF One transmitting and a USRP B210 receiving, using test tones for all four schemes.</li>
       </ul>
     </div>
   </article>
@@ -264,7 +297,7 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
 
   <article class="entry" id="automation">
     <aside>
-      <div class="when">Sep – Oct 2026</div>
+      <div class="when">Aug – Oct 2026</div>
       <div class="label">Coursework · Self-directed</div>
       <div class="tags"><span class="tag">Siemens S7-1200</span><span class="tag">TIA Portal</span><span class="tag">Ladder logic</span><span class="tag">Revit</span></div>
     </aside>
@@ -316,7 +349,7 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
 
   <article class="entry" id="design-studio">
     <aside>
-      <div class="when">Nov 2025 – Present</div>
+      <div class="when">Aug 2025 – Present</div>
       <div class="label">Design Studio · PNW</div>
       <div class="tags"><span class="tag">3D printers</span><span class="tag">Lab safety</span><span class="tag">Debugging</span></div>
     </aside>
@@ -381,7 +414,7 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
     <div class="content grid2">
       <div><h3>FPGA reaction-time game</h3><p>Two-player reaction timer on a DE10-Lite in Verilog (Quartus Prime): randomized delay, LED cue, button inputs, and six 7-segment displays showing the winner and time, for example "P1 1.06".</p><figure class="gallery" style="margin-top:8px;grid-template-columns:minmax(0,200px)"><button type="button" data-src="photos/fpga-reaction-game.jpg" data-alt="DE10-Lite FPGA board showing P1 1.06 on its 7-segment displays"><img src="photos/fpga-reaction-game.jpg" alt="DE10-Lite FPGA board showing P1 1.06 on its 7-segment displays" loading="lazy"></button><figcaption>Player 1 wins in 1.06 s.</figcaption></figure></div>
       <div><h3>IAM3D glider tracking</h3><p>Team of three: ESP32 with GPS tracking and servo control for a discus glider in the IAM3D competition.</p></div>
-      <div><h3>Network measurement tools</h3><p>Ping and Traceroute written from scratch in Python: TTL hop discovery, ICMP Echo and Time Exceeded handling, packet timing. Routing analyzed in Wireshark. Graduate-level networks coursework.</p></div>
+      <div><h3>Network measurement tools</h3><p>Ping and Traceroute written from scratch in Python: TTL hop discovery, ICMP Echo and Time Exceeded handling, packet timing. Routing analyzed in Wireshark, and YARRP, Paris and Dublin Traceroute compared against classic traceroute on load-balanced and NAT paths. Graduate-level networks coursework.</p></div>
       <div><h3>Predictive-maintenance ML</h3><p>Six models on 10,000 industrial equipment records. XGBoost reached 0.975 ROC-AUC (80.0% precision, 76.5% recall) after threshold tuning. <a href="https://github.com/Samudra-Gargo/machine-learning-projects" target="_blank" rel="noopener">GitHub</a></p></div>
       <div><h3>Battery state-of-health research</h3><p>Undergraduate research in progress on machine-learning models for Li-ion battery state of health. <a href="https://github.com/Samudra-Gargo/Machine-Learning-Research" target="_blank" rel="noopener">GitHub</a></p></div>
       <div><h3>IEEE-HKN International Hackathon, 2nd place</h3><p>About 10-day build of a reusable budget platform for IEEE-HKN chapters worldwide (React, Django, PostgreSQL). I owned the backend and database, and spent the last 48 hours tracing API failures and fixing schema drift between front and back end. <a href="https://github.com/Samudra-Gargo/Power-Onward-Budget-Tracker" target="_blank" rel="noopener">GitHub</a></p><div class="gallery" style="margin-top:8px"><figure><button type="button" data-src="photos/hackathon-app.jpg" data-alt="Budget management web app dashboard from the IEEE-HKN hackathon"><img src="photos/hackathon-app.jpg" alt="Budget management web app dashboard from the IEEE-HKN hackathon" loading="lazy"></button><figcaption>Chapter budget dashboard.</figcaption></figure><figure><button type="button" data-src="photos/hackathon-certificate.jpg" data-alt="IEEE-HKN International Hackathon certificate of achievement"><img src="photos/hackathon-certificate.jpg" alt="IEEE-HKN International Hackathon certificate of achievement" loading="lazy"></button><figcaption>2nd place certificate.</figcaption></figure></div></div>
@@ -396,7 +429,7 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
         <li><b>BIM Fundamentals: Smarter Building Design &amp; Planning</b><span class="who">Coursera · Oct 2026</span></li>
         <li><b>Siemens PLC and TIA Portal Essentials</b><span class="who">Packt · Sep 2026</span><small>S7-1200 ladder logic, timers, counters, comparisons, data handling.</small></li>
         <li><b>Six Sigma Principles</b><span class="who">Kennesaw State University · Sep 2026</span></li>
-        <li><b>Electricity &amp; Electronics: Robotics, Learn by Building</b><span class="who">Udemy · Jul 2026</span><small>555 timers, op-amps, MOSFETs, H-bridges, PWM, servo control.</small></li>
+        <li><b>Electricity &amp; Electronics: Robotics, Learn by Building</b><span class="who">Udemy · Aug 2026</span><small>555 timers, op-amps, MOSFETs, H-bridges, PWM, servo control.</small></li>
         <li><b>Embedded Systems Programming on ARM Cortex-M3/M4</b><span class="who">Udemy · Jun 2026</span><small>Round-robin scheduler, SysTick, PendSV/SVC context switching, OpenOCD/GDB.</small></li>
         <li><b>Python Essential Training</b><span class="who">LinkedIn Learning · Feb 2026</span></li>
         <li><b>Responsible Conduct of Research</b><span class="who">CITI Program · Feb 2025</span></li>
@@ -413,12 +446,13 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
     <aside><div class="label">Skills</div></aside>
     <div class="content">
       <dl>
-        <dt>Power &amp; hardware</dt><dd>Three-phase inverters, MOSFET power stages, gate drivers, PWM and dead time, Hall-effect sensing, Altium, KiCad, LTspice, Multisim</dd>
-        <dt>Embedded</dt><dd>C, C++, ARM Assembly, STM32 (Cortex-M4), ESP32-S3, RTOS, interrupts, UART, I2S, Jetson Nano, Linux</dd>
+        <dt>Power &amp; hardware</dt><dd>Three-phase inverters, MOSFET power stages, gate drivers, PWM and dead time, Hall-sensor commutation, INA240/INA228 current sensing, Altium, KiCad, LTspice, Multisim</dd>
+        <dt>Embedded</dt><dd>C, C++, ARM Assembly, Teensy 4.0 (Cortex-M7), STM32 (Cortex-M4), ESP32-S3, FreeRTOS, CMake, ADC, interrupts, I2C, UART, I2S, Jetson Nano, Linux</dd>
+        <dt>RF</dt><dd>GNU Radio, software-defined radio (HackRF One, USRP B210), AM, SSB and FM modulation</dd>
         <dt>Digital design</dt><dd>SystemVerilog, Verilog, RTL design and simulation, RISC-V, FPGA (DE10-Lite, Quartus Prime)</dd>
         <dt>Test &amp; lab</dt><dd>Oscilloscope, digital multimeter, signal tracing, bring-up, functional and signal-level validation, root-cause debug, soldering</dd>
         <dt>Industrial &amp; building</dt><dd>Siemens S7-1200 PLC, TIA Portal (STEP 7), ladder logic, interlocks and fault sequencing, BIM fundamentals (Revit), Six Sigma</dd>
-        <dt>Software &amp; data</dt><dd>Python, pandas, scikit-learn, XGBoost, PyTorch, SQL, Git, Wireshark</dd>
+        <dt>Software &amp; data</dt><dd>Python, MATLAB, pandas, scikit-learn, XGBoost, PyTorch, SQL, Git, Wireshark</dd>
         <dt>Leadership</dt><dd>President, EMAIL Club · Vice President, IEEE · Officer, IEEE-HKN · Electrical Lead, ASME Shell Eco-Marathon · Lab Assistant · Physics Supplemental Instruction Leader</dd>
       </dl>
     </div>
@@ -426,14 +460,14 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
 
 </div></main>
 
-<footer><div class="wrap">Graduating May 2027 and looking for internships and new-grad roles in power electronics, embedded firmware, and hardware test and validation. Open to relocation.</div></footer>
+<footer><div class="wrap">Graduating May 2027 with dual B.S. degrees in Electrical and Computer Engineering (FE exam scheduled December 2026), and looking for internships and new-grad roles in power electronics, embedded firmware, and hardware test and validation. Open to relocation.</div></footer>
 
 <dialog id="zoom"><img id="zimg" src="brushless.png" alt=""><button type="button" id="zclose">Close</button></dialog>
 
 <script>
 (function(){
   const d = document.getElementById('zoom'), zi = document.getElementById('zimg');
-  document.querySelectorAll('.sheets button, .gallery button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.sheets button, .gallery button, button.wide').forEach(b => b.addEventListener('click', () => {
     zi.src = b.dataset.src; zi.alt = b.dataset.alt;
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   }));
