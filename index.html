@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Samudra Gargo Bhattacharya | Electrical & Computer Engineering</title>
-<meta name="description" content="Electrical and computer engineering portfolio: 48 V inverter motor controller with FreeRTOS firmware, bare-metal STM32 firmware, voice-controlled drone, RISC-V cores, software-defined radio, Siemens PLC programming. Purdue University Northwest, May 2027.">
+<meta name="description" content="Electrical and computer engineering portfolio: 48 V inverter motor controller with FreeRTOS firmware, bare-metal STM32 firmware, voice-controlled drone, RISC-V cores, software-defined radio, traceroute topology discovery, Siemens PLC programming. Purdue University Northwest, May 2027.">
 <meta property="og:title" content="Samudra Gargo Bhattacharya">
 <meta property="og:description" content="Power electronics, embedded firmware, and hardware test. Purdue University Northwest, May 2027.">
 <meta property="og:image" content="https://raw.githubusercontent.com/Samudra-Gargo/Motor_Controller/main/Shell_team.png">
@@ -107,7 +107,7 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
     <div class="label">Dual B.S. Electrical &amp; Computer Engineering · Purdue University Northwest · May 2027</div>
     <h1>Samudra Gargo Bhattacharya</h1>
     <div class="role">Power electronics, embedded firmware, and hardware test</div>
-    <p class="lede">I build hardware and then prove it works on the bench: a 48 V inverter motor controller and its FreeRTOS firmware for a Shell Eco-Marathon car, bare-metal firmware on STM32, a voice-controlled drone, RISC-V cores in SystemVerilog, and software-defined radio links.</p>
+    <p class="lede">I build hardware and then prove it works on the bench: a 48 V inverter motor controller and its FreeRTOS firmware for a Shell Eco-Marathon car, bare-metal firmware on STM32, a voice-controlled drone, RISC-V cores in SystemVerilog, software-defined radio links, and a traceroute study that runs in a network emulator I built.</p>
     <div class="specs">
       <div class="spec"><b>+35.1%</b><span>vehicle efficiency, 2025 → 2026</span></div>
       <div class="spec"><b>Dec 2026</b><span>FE exam (Electrical &amp; Computer) scheduled</span></div>
@@ -277,23 +277,68 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
   <article class="entry" id="sdr">
     <aside>
       <div class="when">Aug – Dec 2026</div>
-      <div class="label">Communication theory · Project</div>
-      <div class="tags"><span class="tag">GNU Radio</span><span class="tag">HackRF One</span><span class="tag">USRP B210</span></div>
+      <div class="label">Honors stacked course · Communication Theory</div>
+      <div class="tags"><span class="tag">GNU Radio</span><span class="tag">Python</span><span class="tag">PyQt5</span><span class="tag">HackRF One</span><span class="tag">USRP B210</span></div>
     </aside>
     <div class="content">
-      <h2>Software-defined radio: AM, SSB and FM links</h2>
-      <p>Built the modulators and demodulators for four analog schemes in GNU Radio, checked each in simulation, then sent them over the air between two radios.</p>
+      <h2>Software-defined radio: five analog modulation schemes over the air</h2>
+      <p>GNU Radio transmitters and receivers for DSB-TC, DSB-SC, SSB, NBFM and WBFM, each tested over the air at 915 MHz from a HackRF One to a USRP B210 with a 1 kHz tone and live voice. Honors College stacked-course project for ECE 44800 Introduction to Communication Theory, advised by Dr. Khair Al Shamaileh.</p>
+      <div class="result"><b>0 dB vs 30 dB</b><span>At the same transmitter setting, FM voice came through clearly at HackRF gain 0 dB. DSB-TC, DSB-SC and SSB needed 30 dB more, because a constant-envelope FM signal can use the HackRF's full 8-bit range without clipping.</span></div>
       <div class="flow" aria-label="Signal path">
-        <span class="n">Test tone / voice</span><span class="a">→</span><span class="n">GNU Radio modulator</span><span class="a">→</span><span class="n">HackRF One (TX)</span><span class="a">→</span><span class="n">USRP B210 (RX)</span><span class="a">→</span><span class="n">GNU Radio demodulator</span>
+        <span class="n">Tone / mic / text / .wav</span><span class="a">→</span><span class="n">Modulator</span><span class="a">→</span><span class="n">Digital IF (48 or 120 kHz)</span><span class="a">→</span><span class="n">HackRF One, 915 MHz</span><span class="a">→</span><span class="n">USRP B210, 914.986 MHz</span><span class="a">→</span><span class="n">Demodulator</span><span class="a">→</span><span class="n">Audio + SNR meter</span>
       </div>
       <ul>
-        <li>Flowgraphs for DSB-TC AM, DSB-SC, single-sideband and narrowband FM.</li>
-        <li>Simulated each with a test tone, and DSB-TC, DSB-SC and SSB with recorded voice.</li>
-        <li>Over-the-air links with a HackRF One transmitting and a USRP B210 receiving, using test tones for all four schemes.</li>
+        <li>Put every signal on a small digital IF so it stays clear of the DC spike both radios produce, and tuned the receiver 14 kHz low to cancel most of the frequency error between the two oscillators.</li>
+        <li>Recovered the suppressed carrier of DSB-SC with a Costas loop, generated SSB with a Hilbert-transform phasing modulator, and set NBFM to 5 kHz and WBFM to 75 kHz deviation with 75 µs pre-emphasis.</li>
+        <li>Compared all five at equal transmit power and receiver gains of 40, 20 and 0 dB. With a strong signal FM was cleanest (WBFM about 75 dB SNR at RX gain 40). With the weakest signal FM fell off its threshold, and SSB was the only scheme still recovering the tone (about 10 to 13 dB).</li>
+        <li>Built <b>SDR Modulation Lab</b>, a Windows PyQt5 app that edits, compiles and runs the flowgraphs from one window. It sends a tone, the microphone, typed text as speech or Morse, or a .wav file, and measures the receiver's output SNR live (SINAD through a ZeroMQ audio tap), logging every reading to CSV.</li>
+        <li>Wrote an AWGN simulation that plots output SNR against input SNR from −10 to 50 dB for every scheme through the same channel and audio filter.</li>
+        <li><b>Next:</b> two-computer demo across a room, automatic frequency-offset correction, an automatic RX-gain SNR sweep, and digital schemes (BPSK, QPSK).</li>
       </ul>
+      <div class="gallery">
+        <figure><button type="button" data-src="https://raw.githubusercontent.com/Samudra-Gargo/GNU-SDR-Project/main/images/app/sdr_lab_live_snr.jpg" data-alt="SDR Modulation Lab running DSB-SC with the live SNR graph"><img src="https://raw.githubusercontent.com/Samudra-Gargo/GNU-SDR-Project/main/images/app/sdr_lab_live_snr.jpg" alt="SDR Modulation Lab running DSB-SC with the live SNR graph" loading="lazy"></button><figcaption>SDR Modulation Lab measuring DSB-SC output SNR live.</figcaption></figure>
+        <figure><button type="button" data-src="https://raw.githubusercontent.com/Samudra-Gargo/GNU-SDR-Project/main/images/over_the_air/wbfm_g40_rx_out.jpg" data-alt="WBFM receiver output spectrum at RX gain 40 dB"><img src="https://raw.githubusercontent.com/Samudra-Gargo/GNU-SDR-Project/main/images/over_the_air/wbfm_g40_rx_out.jpg" alt="WBFM receiver output spectrum at RX gain 40 dB" loading="lazy"></button><figcaption>WBFM received over the air at RX gain 40 dB.</figcaption></figure>
+        <figure><button type="button" data-src="https://raw.githubusercontent.com/Samudra-Gargo/GNU-SDR-Project/main/images/simulation/sim_snr_curves.png" data-alt="Simulated output SNR against input SNR for all five schemes"><img src="https://raw.githubusercontent.com/Samudra-Gargo/GNU-SDR-Project/main/images/simulation/sim_snr_curves.png" alt="Simulated output SNR against input SNR for all five schemes" loading="lazy"></button><figcaption>AWGN simulation: output vs input SNR, all five schemes.</figcaption></figure>
+        <figure><button type="button" data-src="https://raw.githubusercontent.com/Samudra-Gargo/GNU-SDR-Project/main/images/app/nbfm_receiver_text_message.jpg" data-alt="NBFM receiver playing a typed text message as speech"><img src="https://raw.githubusercontent.com/Samudra-Gargo/GNU-SDR-Project/main/images/app/nbfm_receiver_text_message.jpg" alt="NBFM receiver playing a typed text message as speech" loading="lazy"></button><figcaption>NBFM receiver playing a typed message as speech.</figcaption></figure>
+        <figure><button type="button" data-src="https://raw.githubusercontent.com/Samudra-Gargo/GNU-SDR-Project/main/images/hardware/hackrf_one.jpg" data-alt="HackRF One used as the transmitter"><img src="https://raw.githubusercontent.com/Samudra-Gargo/GNU-SDR-Project/main/images/hardware/hackrf_one.jpg" alt="HackRF One used as the transmitter" loading="lazy"></button><figcaption>HackRF One, the transmitter.</figcaption></figure>
+        <figure><button type="button" data-src="https://raw.githubusercontent.com/Samudra-Gargo/GNU-SDR-Project/main/images/hardware/usrp_b210.jpg" data-alt="USRP B210 used as the receiver"><img src="https://raw.githubusercontent.com/Samudra-Gargo/GNU-SDR-Project/main/images/hardware/usrp_b210.jpg" alt="USRP B210 used as the receiver" loading="lazy"></button><figcaption>USRP B210, the receiver.</figcaption></figure>
+      </div>
+      <a class="repo" href="https://github.com/Samudra-Gargo/GNU-SDR-Project" target="_blank" rel="noopener">Flowgraphs, app, simulation and report on GitHub →</a>
     </div>
   </article>
 
+  <article class="entry" id="traceroute">
+    <aside>
+      <div class="when">Aug – Dec 2026</div>
+      <div class="label">Graduate networks course · Team of three</div>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Linux namespaces</span><span class="tag">UDP/ICMP/TCP</span><span class="tag">Yarrp</span><span class="tag">Paris</span><span class="tag">Dublin</span></div>
+    </aside>
+    <div class="content">
+      <h2>Traceroute topology discovery: replicating Yarrp (IMC 2016)</h2>
+      <p>Traceroute finds the routers on a path, but load balancers can send its probes down different branches, so it reports links that don't exist. We replicated Beverly's <i>Yarrp'ing the Internet</i> (IMC 2016) by comparing Yarrp, Paris traceroute and Dublin traceroute in a simulated network where every true link is known, then on a real network. I wrote most of the code (19 of 25 commits): the emulator, the probers, the evaluation framework, the website and the report.</p>
+      <div class="result"><b>0 vs 57–98%</b><span>Traces with a false link on per-flow load balancers: none for Paris, Dublin and Yarrp, against 57 to 98% for classic traceroute.</span></div>
+      <div class="flow" aria-label="Project structure">
+        <span class="n">netlab: Linux-namespace emulator</span><span class="a">→</span><span class="n">10 topologies, true links known</span><span class="a">→</span><span class="n">Yarrp / Paris / Dublin / classic</span><span class="a">→</span><span class="n">tracelab: parse, flag false links, 12 metrics</span><span class="a">→</span><span class="n">website + report</span>
+      </div>
+      <ul>
+        <li>Built netlab, a rootless network emulator from Linux namespaces, with 10 topologies: load-balanced diamonds, per-packet balancing, NAT and a 43-target simulated Internet. Wrote classic, Paris and MDA probers in Python, compiled the three real tools from source, and covered it with 64 tests.</li>
+        <li>Showed that load balancing isn't only a UDP problem: through a router that hashes the ICMP checksum, classic ICMP traceroute reported false links in 40% of traces and libparistraceroute's ICMP mode in 100%, while Yarrp, which holds the checksum constant per target, reported none.</li>
+        <li>On the 43-target simulated Internet all three tools found the same 22 router interfaces. Paris needed about a quarter of the probes because it stops at each destination; Yarrp finished first.</li>
+        <li>On the real network, classic UDP traceroute was split by load balancers on 7 of 8 paths and Paris on none. Paris found about 15 interfaces against about 22 for Dublin and Yarrp, because it stops after three silent hops. Paris TCP probes carry no TCP flags, so a Linux NAT won't translate them.</li>
+        <li>Built the Traceroute Lab website: five interactive lessons, a lab page that runs any tool on any emulated network and draws the reported path on the real topology, and the evaluation dashboard. Earlier in the course I also wrote ping and traceroute from scratch in Python and studied them in Wireshark.</li>
+        <li><b>Next phase:</b> extending Yarrp with a bandit that moves the probe budget toward prefixes that keep producing new interfaces.</li>
+      </ul>
+      <figure>
+        <button type="button" class="wide" data-src="photos/traceroute-accuracy.svg" data-alt="Accuracy of each tool against the lab's ground truth"><img class="photo" src="photos/traceroute-accuracy.svg" alt="Accuracy of each tool against the lab's ground truth" loading="lazy" style="background:#fff"></button>
+        <figcaption>Accuracy against the emulator's ground truth, from the team's 12-metric evaluation.</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="wide" data-src="photos/traceroute-discovery.svg" data-alt="Router interfaces discovered by each tool"><img class="photo" src="photos/traceroute-discovery.svg" alt="Router interfaces discovered by each tool" loading="lazy" style="background:#fff"></button>
+        <figcaption>Interfaces discovered over time on the simulated Internet: all three reach 22; Yarrp finishes in 4.9 s, Dublin in 45.6 s, Paris in 59.1 s.</figcaption>
+      </figure>
+      <a class="repo" href="https://github.com/Rybread100/Project-Traceroute" target="_blank" rel="noopener">Emulator, experiments, website and lab report on GitHub →</a>
+    </div>
+  </article>
 
   <article class="entry" id="automation">
     <aside>
@@ -414,7 +459,6 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
     <div class="content grid2">
       <div><h3>FPGA reaction-time game</h3><p>Two-player reaction timer on a DE10-Lite in Verilog (Quartus Prime): randomized delay, LED cue, button inputs, and six 7-segment displays showing the winner and time, for example "P1 1.06".</p><figure class="gallery" style="margin-top:8px;grid-template-columns:minmax(0,200px)"><button type="button" data-src="photos/fpga-reaction-game.jpg" data-alt="DE10-Lite FPGA board showing P1 1.06 on its 7-segment displays"><img src="photos/fpga-reaction-game.jpg" alt="DE10-Lite FPGA board showing P1 1.06 on its 7-segment displays" loading="lazy"></button><figcaption>Player 1 wins in 1.06 s.</figcaption></figure></div>
       <div><h3>IAM3D glider tracking</h3><p>Team of three: ESP32 with GPS tracking and servo control for a discus glider in the IAM3D competition.</p></div>
-      <div><h3>Network measurement tools</h3><p>Ping and Traceroute written from scratch in Python: TTL hop discovery, ICMP Echo and Time Exceeded handling, packet timing. Routing analyzed in Wireshark, and YARRP, Paris and Dublin Traceroute compared against classic traceroute on load-balanced and NAT paths. Graduate-level networks coursework.</p></div>
       <div><h3>Predictive-maintenance ML</h3><p>Six models on 10,000 industrial equipment records. XGBoost reached 0.975 ROC-AUC (80.0% precision, 76.5% recall) after threshold tuning. <a href="https://github.com/Samudra-Gargo/machine-learning-projects" target="_blank" rel="noopener">GitHub</a></p></div>
       <div><h3>Battery state-of-health research</h3><p>Undergraduate research in progress on machine-learning models for Li-ion battery state of health. <a href="https://github.com/Samudra-Gargo/Machine-Learning-Research" target="_blank" rel="noopener">GitHub</a></p></div>
       <div><h3>IEEE-HKN International Hackathon, 2nd place</h3><p>About 10-day build of a reusable budget platform for IEEE-HKN chapters worldwide (React, Django, PostgreSQL). I owned the backend and database, and spent the last 48 hours tracing API failures and fixing schema drift between front and back end. <a href="https://github.com/Samudra-Gargo/Power-Onward-Budget-Tracker" target="_blank" rel="noopener">GitHub</a></p><div class="gallery" style="margin-top:8px"><figure><button type="button" data-src="photos/hackathon-app.jpg" data-alt="Budget management web app dashboard from the IEEE-HKN hackathon"><img src="photos/hackathon-app.jpg" alt="Budget management web app dashboard from the IEEE-HKN hackathon" loading="lazy"></button><figcaption>Chapter budget dashboard.</figcaption></figure><figure><button type="button" data-src="photos/hackathon-certificate.jpg" data-alt="IEEE-HKN International Hackathon certificate of achievement"><img src="photos/hackathon-certificate.jpg" alt="IEEE-HKN International Hackathon certificate of achievement" loading="lazy"></button><figcaption>2nd place certificate.</figcaption></figure></div></div>
@@ -448,11 +492,12 @@ dialog button{margin-top:8px;font:600 14px var(--body);background:var(--surface)
       <dl>
         <dt>Power &amp; hardware</dt><dd>Three-phase inverters, MOSFET power stages, gate drivers, PWM and dead time, Hall-sensor commutation, INA240/INA228 current sensing, Altium, KiCad, LTspice, Multisim</dd>
         <dt>Embedded</dt><dd>C, C++, ARM Assembly, Teensy 4.0 (Cortex-M7), STM32 (Cortex-M4), ESP32-S3, FreeRTOS, CMake, ADC, interrupts, I2C, UART, I2S, Jetson Nano, Linux</dd>
-        <dt>RF</dt><dd>GNU Radio, software-defined radio (HackRF One, USRP B210), AM, SSB and FM modulation</dd>
+        <dt>RF</dt><dd>GNU Radio, software-defined radio (HackRF One, USRP B210), DSB-TC, DSB-SC, SSB, NBFM and WBFM, Costas loop, SINAD/SNR measurement, ZeroMQ</dd>
+        <dt>Networking</dt><dd>TCP/IP, UDP/ICMP/TCP probing, Paris, Dublin and Yarrp traceroute, Linux network namespaces, nftables, Wireshark</dd>
         <dt>Digital design</dt><dd>SystemVerilog, Verilog, RTL design and simulation, RISC-V, FPGA (DE10-Lite, Quartus Prime)</dd>
         <dt>Test &amp; lab</dt><dd>Oscilloscope, digital multimeter, signal tracing, bring-up, functional and signal-level validation, root-cause debug, soldering</dd>
         <dt>Industrial &amp; building</dt><dd>Siemens S7-1200 PLC, TIA Portal (STEP 7), ladder logic, interlocks and fault sequencing, BIM fundamentals (Revit), Six Sigma</dd>
-        <dt>Software &amp; data</dt><dd>Python, MATLAB, pandas, scikit-learn, XGBoost, PyTorch, SQL, Git, Wireshark</dd>
+        <dt>Software &amp; data</dt><dd>Python, MATLAB, pandas, scikit-learn, XGBoost, PyTorch, PyQt5, pytest, SQL, Git</dd>
         <dt>Leadership</dt><dd>President, EMAIL Club · Vice President, IEEE · Officer, IEEE-HKN · Electrical Lead, ASME Shell Eco-Marathon · Lab Assistant · Physics Supplemental Instruction Leader</dd>
       </dl>
     </div>
