@@ -110,9 +110,14 @@ figcaption{font-size:14px;color:var(--muted);margin-top:6px}
 .job .org{color:var(--muted);font-size:15.5px;margin-bottom:8px}
 
 /* skills, certs */
-.skills{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px 32px;margin:0}
-.skills dt{font-weight:600}
-.skills dd{margin:0;color:var(--muted)}
+.skillgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.skillgrid div{border:1px solid var(--line);border-radius:4px;padding:12px 16px;background:var(--bg)}
+.skillgrid h3{font-size:16px;font-weight:600;margin-bottom:4px}
+.skillgrid p{font-size:15px;color:var(--muted)}
+.certhead{font-size:20px;font-weight:600;margin:36px 0 14px}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{border:1px solid var(--line);border-radius:4px;padding:5px 11px;font-size:15px;color:var(--muted);background:var(--soft)}
+.facts b{color:var(--fg);font-weight:600}
 .certs{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:80ch}
 .certs li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .certs span{color:var(--muted);font-size:15px}
@@ -136,8 +141,8 @@ dialog button{margin-top:8px;font:500 14px var(--sans);background:var(--bg);colo
   .card.wide .body{padding:16px}
   .gallery,.gallery.three,.sheets{grid-template-columns:repeat(2,minmax(0,1fr))}
   .minor{grid-template-columns:1fr}
-  .job,.skills{grid-template-columns:1fr;gap:2px}
-  .skills dd{margin-bottom:10px}
+  .job{grid-template-columns:1fr;gap:2px}
+  .skillgrid{grid-template-columns:1fr}
   section.block{padding-block:36px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -149,10 +154,10 @@ dialog button{margin-top:8px;font:500 14px var(--sans);background:var(--bg);colo
   <div class="wrap">
     <a class="name" href="#">Samudra Gargo Bhattacharya</a>
     <nav aria-label="Sections">
+      <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#teaching">Teaching</a>
-      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -163,8 +168,14 @@ dialog button{margin-top:8px;font:500 14px var(--sans);background:var(--bg);colo
     <div class="text">
       <h1>Samudra Gargo Bhattacharya</h1>
       <p class="sub">Electrical and computer engineering senior at Purdue University Northwest, graduating May 2027 with dual B.S. degrees.</p>
-      <p class="prose">Most of my work is in power electronics and embedded firmware. Since 2024 I've been the electrical lead on our Shell Eco-Marathon car, and its motor controller is my senior design project this year. I've also built software-defined radio links, RISC-V processors and a network emulator for traceroute research.</p>
-      <p class="prose">I'm looking for full-time roles in hardware, firmware, or test and validation, starting summer 2027.</p>
+      <ul class="facts">
+        <li><b>3.99</b> GPA</li>
+        <li><b>Dean's List</b> every term</li>
+        <li><b>B.S. EE + B.S. CompE</b> May 2027</li>
+        <li><b>FE exam</b> taken Dec 2026</li>
+      </ul>
+      <p class="prose">Most of my work is in power electronics, controls and embedded firmware. Since 2024 I've been the electrical lead on our Shell Eco-Marathon car, and its motor controller is my senior design project this year. I've also built software-defined radio links, RISC-V processors and a network emulator for traceroute research.</p>
+      <p class="prose">I'm looking for full-time roles in electrical and controls engineering, building automation, embedded firmware, or hardware test, starting summer 2027.</p>
       <div class="contact">
         <span class="email"><span id="em">samudra6289@gmail.com</span><button type="button" id="copyem">Copy</button></span>
         <a href="https://www.linkedin.com/in/samudra-gargo-bhattacharya-8431aa2ba" target="_blank" rel="noopener">LinkedIn</a>
@@ -175,6 +186,46 @@ dialog button{margin-top:8px;font:500 14px var(--sans);background:var(--bg);colo
       <img src="photos/days-of-discovery.jpg" alt="Samudra holding the motor controller board beside his research poster at Purdue Northwest Days of Discovery" width="800" height="600">
       <figcaption>Presenting the motor controller at PNW Days of Discovery.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skillgrid">
+      <div><h3>Controls and automation</h3><p>Siemens S7-1200 PLC, TIA Portal (STEP 7), ladder logic, seal-in and interlock logic, timers and counters, sequencing, motor start/stop control, firmware safety interlocks</p></div>
+      <div><h3>Power and electrical</h3><p>Three-phase inverters, MOSFET power stages, gate drivers, PWM and dead time, BLDC Hall-sensor commutation, INA240/INA228 current sensing, vehicle wiring schematics, wattmeter measurements</p></div>
+      <div><h3>Embedded</h3><p>C, C++, ARM Assembly, Teensy 4.0 (Cortex-M7), STM32 (Cortex-M4), ESP32-S3, FreeRTOS, CMake, ADC, interrupts, I2C, UART, I2S, Jetson Nano, Linux</p></div>
+      <div><h3>Networking</h3><p>TCP/IP, UDP/ICMP/TCP probing, Paris, Dublin and Yarrp traceroute, Linux network namespaces, nftables, Wireshark</p></div>
+      <div><h3>RF and communications</h3><p>GNU Radio, software-defined radio (HackRF One, USRP B210), DSB-TC, DSB-SC, SSB, NBFM, WBFM, Costas loop, SINAD/SNR measurement, ZeroMQ</p></div>
+      <div><h3>Digital design</h3><p>SystemVerilog, Verilog, RTL simulation, RISC-V, FPGA (DE10-Lite, Quartus Prime)</p></div>
+      <div><h3>Test and lab</h3><p>Oscilloscope, multimeter, DC supply, signal tracing, board bring-up, functional testing, troubleshooting, soldering</p></div>
+      <div><h3>CAD and design tools</h3><p>Altium, KiCad, LTspice, Multisim, AutoCAD, Revit</p></div>
+      <div><h3>Software and data</h3><p>Python (pandas, scikit-learn, XGBoost, PyTorch, PyQt5, pytest), MATLAB, SQL, Git; GUIs, data logging and live trend plots</p></div>
+      <div><h3>Quality and process</h3><p>Six Sigma Principles, documentation of tags and logic, lab equipment and safety training</p></div>
+    </div>
+
+    <h3 class="certhead">Certifications</h3>
+    <ul class="certs">
+      <li>BIM Fundamentals: Smarter Building Design &amp; Planning <span>Starweaver via Coursera · Oct 2026</span></li>
+      <li>Siemens PLC and TIA Portal Essentials <span>Packt via Coursera · Sep 2026</span></li>
+      <li>Six Sigma Principles <span>Kennesaw State University via Coursera · Sep 2026</span></li>
+      <li>Electricity &amp; Electronics: Robotics, Learn by Building <span>Udemy · Aug 2026</span></li>
+      <li>Embedded Systems Programming on ARM Cortex-M3/M4 Processor <span>FastBit Embedded Brain Academy via Udemy · Jun 2026</span></li>
+      <li>Python Essential Training <span>LinkedIn Learning · Feb 2026</span></li>
+      <li>Responsible Conduct of Research <span>CITI Program · Feb 2025</span></li>
+    </ul>
+    <details>
+      <summary>Show certificate images</summary>
+      <div class="gallery">
+        <figure><button type="button" data-src="photos/cert-siemens-plc.jpg" data-alt="Siemens PLC and TIA Portal Essentials certificate"><img src="photos/cert-siemens-plc.jpg" alt="Siemens PLC and TIA Portal Essentials certificate" loading="lazy"></button></figure>
+        <figure><button type="button" data-src="photos/cert-six-sigma.jpg" data-alt="Six Sigma Principles certificate"><img src="photos/cert-six-sigma.jpg" alt="Six Sigma Principles certificate" loading="lazy"></button></figure>
+        <figure><button type="button" data-src="photos/cert-arm-cortex-m.jpg" data-alt="Embedded Systems Programming on ARM Cortex-M3/M4 certificate"><img src="photos/cert-arm-cortex-m.jpg" alt="Embedded Systems Programming on ARM Cortex-M3/M4 certificate" loading="lazy"></button></figure>
+        <figure><button type="button" data-src="photos/cert-bim.jpg" data-alt="BIM Fundamentals certificate"><img src="photos/cert-bim.jpg" alt="BIM Fundamentals certificate" loading="lazy"></button></figure>
+        <figure><button type="button" data-src="photos/cert-robotics-electronics.jpg" data-alt="Electricity and Electronics: Robotics certificate"><img src="photos/cert-robotics-electronics.jpg" alt="Electricity and Electronics: Robotics certificate" loading="lazy"></button></figure>
+        <figure><button type="button" data-src="photos/hackathon-certificate.jpg" data-alt="IEEE-HKN International Hackathon 2nd place certificate"><img src="photos/hackathon-certificate.jpg" alt="IEEE-HKN International Hackathon 2nd place certificate" loading="lazy"></button></figure>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -486,48 +537,10 @@ dialog button{margin-top:8px;font:500 14px var(--sans);background:var(--bg);colo
   </div>
 </section>
 
-<section class="block" id="skills">
-  <div class="wrap">
-    <h2>Skills</h2>
-    <dl class="skills">
-      <dt>Power and hardware</dt><dd>Three-phase inverters, MOSFET power stages, gate drivers, PWM and dead time, Hall-sensor commutation, INA240/INA228 current sensing, Altium, KiCad, LTspice, Multisim</dd>
-      <dt>Embedded</dt><dd>C, C++, ARM Assembly, Teensy 4.0 (Cortex-M7), STM32 (Cortex-M4), ESP32-S3, FreeRTOS, CMake, ADC, interrupts, I2C, UART, I2S, Jetson Nano, Linux</dd>
-      <dt>RF and communications</dt><dd>GNU Radio, software-defined radio (HackRF One, USRP B210), DSB-TC, DSB-SC, SSB, NBFM, WBFM, Costas loop, SINAD/SNR measurement, ZeroMQ</dd>
-      <dt>Networking</dt><dd>TCP/IP, UDP/ICMP/TCP probing, Paris, Dublin and Yarrp traceroute, Linux network namespaces, nftables, Wireshark</dd>
-      <dt>Digital design</dt><dd>SystemVerilog, Verilog, RTL simulation, RISC-V, FPGA (DE10-Lite, Quartus Prime)</dd>
-      <dt>Test and lab</dt><dd>Oscilloscope, multimeter, DC supply, signal tracing, board bring-up, functional testing, soldering</dd>
-      <dt>Industrial and building</dt><dd>Siemens S7-1200, TIA Portal (STEP 7), ladder logic, Revit, Six Sigma</dd>
-      <dt>Software and data</dt><dd>Python (pandas, scikit-learn, XGBoost, PyTorch, PyQt5, pytest), MATLAB, SQL, Git</dd>
-    </dl>
-
-    <h3 style="font-size:20px;font-weight:600;margin:40px 0 16px">Certifications</h3>
-    <ul class="certs">
-      <li>BIM Fundamentals: Smarter Building Design &amp; Planning <span>Starweaver via Coursera · Oct 2026</span></li>
-      <li>Siemens PLC and TIA Portal Essentials <span>Packt via Coursera · Sep 2026</span></li>
-      <li>Six Sigma Principles <span>Kennesaw State University via Coursera · Sep 2026</span></li>
-      <li>Electricity &amp; Electronics: Robotics, Learn by Building <span>Udemy · Aug 2026</span></li>
-      <li>Embedded Systems Programming on ARM Cortex-M3/M4 Processor <span>FastBit Embedded Brain Academy via Udemy · Jun 2026</span></li>
-      <li>Python Essential Training <span>LinkedIn Learning · Feb 2026</span></li>
-      <li>Responsible Conduct of Research <span>CITI Program · Feb 2025</span></li>
-    </ul>
-    <details>
-      <summary>Show certificate images</summary>
-      <div class="gallery">
-        <figure><button type="button" data-src="photos/cert-siemens-plc.jpg" data-alt="Siemens PLC and TIA Portal Essentials certificate"><img src="photos/cert-siemens-plc.jpg" alt="Siemens PLC and TIA Portal Essentials certificate" loading="lazy"></button></figure>
-        <figure><button type="button" data-src="photos/cert-six-sigma.jpg" data-alt="Six Sigma Principles certificate"><img src="photos/cert-six-sigma.jpg" alt="Six Sigma Principles certificate" loading="lazy"></button></figure>
-        <figure><button type="button" data-src="photos/cert-arm-cortex-m.jpg" data-alt="Embedded Systems Programming on ARM Cortex-M3/M4 certificate"><img src="photos/cert-arm-cortex-m.jpg" alt="Embedded Systems Programming on ARM Cortex-M3/M4 certificate" loading="lazy"></button></figure>
-        <figure><button type="button" data-src="photos/cert-bim.jpg" data-alt="BIM Fundamentals certificate"><img src="photos/cert-bim.jpg" alt="BIM Fundamentals certificate" loading="lazy"></button></figure>
-        <figure><button type="button" data-src="photos/cert-robotics-electronics.jpg" data-alt="Electricity and Electronics: Robotics certificate"><img src="photos/cert-robotics-electronics.jpg" alt="Electricity and Electronics: Robotics certificate" loading="lazy"></button></figure>
-        <figure><button type="button" data-src="photos/hackathon-certificate.jpg" data-alt="IEEE-HKN International Hackathon 2nd place certificate"><img src="photos/hackathon-certificate.jpg" alt="IEEE-HKN International Hackathon 2nd place certificate" loading="lazy"></button></figure>
-      </div>
-    </details>
-  </div>
-</section>
-
 <section class="block" id="contact">
   <div class="wrap">
     <h2>Contact</h2>
-    <p class="prose">I graduate in May 2027 and I'm looking for full-time roles in power electronics, embedded firmware, or hardware test and validation, starting summer 2027. I'm open to relocating anywhere in the US. The best way to reach me is email.</p>
+    <p class="prose">I graduate in May 2027 and I'm looking for full-time roles in electrical and controls engineering, building automation, power electronics, embedded firmware, or hardware test, starting summer 2027. I'm open to relocating anywhere in the US. The best way to reach me is email.</p>
     <div class="contact" style="margin-top:16px">
       <span>samudra6289@gmail.com</span>
       <a href="https://www.linkedin.com/in/samudra-gargo-bhattacharya-8431aa2ba" target="_blank" rel="noopener">LinkedIn</a>
