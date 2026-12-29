@@ -58,6 +58,12 @@ section.block{border-top:1px solid var(--line);padding-block:48px}
 section.block>.wrap>h2{font-size:28px;font-weight:600;margin-bottom:24px}
 
 /* featured */
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:8px}
+.repo{display:block;border:1px solid var(--line);border-radius:6px;padding:14px 16px;color:inherit;text-decoration:none;background:var(--bg)}
+.repo:hover{border-color:var(--muted)}
+.repo .rn{display:block;line-height:1.4;font-family:var(--mono);font-size:14.5px;color:var(--link);word-break:break-word}
+.repo p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.repo.lead{border-color:var(--gold)}
 .featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .card{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden;color:inherit;text-decoration:none;background:var(--bg)}
 .card:hover{border-color:var(--muted)}
@@ -156,6 +162,7 @@ dialog button{margin-top:8px;font:500 14px var(--sans);background:var(--bg);colo
     <nav aria-label="Sections">
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
+      <a href="#code">Code</a>
       <a href="#experience">Experience</a>
       <a href="#teaching">Teaching</a>
       <a href="#contact">Contact</a>
@@ -270,7 +277,7 @@ dialog button{margin-top:8px;font:500 14px var(--sans);background:var(--bg);colo
         <li>Found shoot-through on the oscilloscope and adjusted PWM timing and dead time until switching was clean.</li>
         <li>Moved the firmware to FreeRTOS on a Teensy 4.0 (600 MHz Cortex-M7). Each Hall-sensor edge fires an interrupt that commutates right away, while the motor, current, status and LED tasks run by priority, so USB logging can't delay a commutation step.</li>
         <li>Safety logic: the Hall table is learned once and stored in flash, the Hall inputs use a four-sample majority vote, the motor won't start with the throttle held, and it trips after 500 ms with no Hall change.</li>
-        <li>Current sensing on all three phases at the bench: one INA240 per phase into the Teensy ADC, with a 1 mΩ shunt at gain 50 for a ±33 A range. Captures run at 80 kHz and stream to a live MATLAB plot, which is how I found a missing amplifier-gain term in the current calculation.</li>
+        <li>Current sensing on all three phases at the bench: one INA240 per phase into the Teensy ADC, with a 1 mΩ shunt at gain 50 for a ±33 A range. Captures run at 80 kHz and stream to a live MATLAB plot, which is how I found a missing amplifier-gain term in the current calculation. Firmware and tools: <a href="https://github.com/PNW-Eco-Marathon/motor-controller-fw" target="_blank" rel="noopener">github.com/PNW-Eco-Marathon/motor-controller-fw</a>.</li>
         <li>A Python command-line tool that builds (CMake), flashes, monitors and captures current data, plus standalone bench tests for the Hall sensors and gate signals.</li>
         <li><b>In progress:</b> sine, SVPWM and DPWM drive on a 40 kHz scope bench (it still shorts at high throttle, and I'm working on the dead time), current limiting and closed-loop current control, CAN telemetry, and the next PCB revision.</li>
       </ul>
@@ -452,6 +459,24 @@ dialog button{margin-top:8px;font:500 14px var(--sans);background:var(--bg);colo
       </div>
     </article>
 
+    </div>
+  </div>
+</section>
+
+<section class="block" id="code">
+  <div class="wrap">
+    <h2>Code</h2>
+    <p class="prose">Source for the projects above, on GitHub. Team repositories say what I wrote.</p>
+    <div class="repos">
+      <a class="repo lead" href="https://github.com/PNW-Eco-Marathon/motor-controller-fw" target="_blank" rel="noopener"><span class="rn">PNW-Eco-Marathon/motor-controller-fw</span><p>FreeRTOS firmware for the 48 V Pantheta Leo motor controller on a Teensy 4.0: Hall-interrupt commutation, three-phase INA240 current measurement, a Python build/flash/capture tool and a live MATLAB current plot. Co-written; schematic and build guide included.</p></a>
+      <a class="repo" href="https://github.com/Samudra-Gargo/GNU-SDR-Project" target="_blank" rel="noopener"><span class="rn">Samudra-Gargo/GNU-SDR-Project</span><p>GNU Radio flowgraphs for five analog modulation schemes, the PyQt5 SDR Modulation Lab app with live SINAD logging, an AWGN simulation and the report.</p></a>
+      <a class="repo" href="https://github.com/Rybread100/Project-Traceroute" target="_blank" rel="noopener"><span class="rn">Rybread100/Project-Traceroute</span><p>Team repository (I wrote 19 of 25 commits): the netlab Linux-namespace emulator, classic/Paris/MDA probers with 64 tests, 9 experiments and the Traceroute Lab website.</p></a>
+      <a class="repo" href="https://github.com/Samudra-Gargo/stm32-cortex-m4-projects" target="_blank" rel="noopener"><span class="rn">Samudra-Gargo/stm32-cortex-m4-projects</span><p>Bare-metal C and assembly on an STM32 (Cortex-M4): interrupts, faults, SVC, USART and task schedulers with context switching.</p></a>
+      <a class="repo" href="https://github.com/Samudra-Gargo/Motor_Controller" target="_blank" rel="noopener"><span class="rn">Samudra-Gargo/Motor_Controller</span><p>Earlier motor-controller schematics: brushed and brushless controllers and the vehicle electrical system.</p></a>
+      <a class="repo" href="https://github.com/Samudra-Gargo/Intelligent-Drone" target="_blank" rel="noopener"><span class="rn">Samudra-Gargo/Intelligent-Drone</span><p>Voice-controlled drone: a Jetson Nano speech-to-command pipeline driving a Pixhawk 6C over UART.</p></a>
+      <a class="repo" href="https://github.com/Samudra-Gargo/machine-learning-projects" target="_blank" rel="noopener"><span class="rn">Samudra-Gargo/machine-learning-projects</span><p>Predictive maintenance: six models on 10,000 equipment records; XGBoost at 0.975 ROC-AUC.</p></a>
+      <a class="repo" href="https://github.com/Samudra-Gargo/Machine-Learning-Research" target="_blank" rel="noopener"><span class="rn">Samudra-Gargo/Machine-Learning-Research</span><p>Undergraduate research in progress on machine-learning models for Li-ion battery state of health.</p></a>
+      <a class="repo" href="https://github.com/Samudra-Gargo/Power-Onward-Budget-Tracker" target="_blank" rel="noopener"><span class="rn">Samudra-Gargo/Power-Onward-Budget-Tracker</span><p>IEEE-HKN hackathon budget tracker (2nd place): React, Django and PostgreSQL on Neon; I owned the backend and database.</p></a>
     </div>
   </div>
 </section>
